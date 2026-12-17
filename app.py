@@ -194,7 +194,14 @@ with tab2:
         "and model the revenue upside of closing preventive care gaps."
     )
 
-    sim_pool = active_df if not active_df.empty else filtered_df
+    if active_df.empty:
+        st.warning(
+            f"No providers have reported (unsuppressed) data for **{selected_measure.replace('_', ' ')}** "
+            "matching your current sidebar filters. Try lowering the Minimum Medicare Panel Size or selecting another measure."
+        )
+        st.stop()
+
+    sim_pool = active_df
     if sim_pool.empty:
         st.warning("No providers match your current sidebar filters. Please loosen the filters.")
         st.stop()
