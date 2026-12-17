@@ -98,7 +98,8 @@ rate_col = measure_options[selected_measure]
 count_col = selected_measure if selected_measure in filtered_df.columns else None
 
 # Providers with non-null reported preventive counts (unsuppressed by CMS)
-active_df = filtered_df.dropna(subset=[rate_col]).copy()
+# Exclude 0s (which represent CMS-suppressed <11 benes or uncaptured codes in the subset CSV)
+active_df = filtered_df[filtered_df[rate_col] > 0].copy()
 peer_median_rate = active_df[rate_col].median() if not active_df.empty else 0.0
 peer_p75_rate = active_df[rate_col].quantile(0.75) if not active_df.empty else 0.0
 allowed_amt = get_allowed_amt(selected_measure)
